@@ -3,32 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopSphere | Flash Sale</title>
+  <meta name="theme-color" content="#635bff">
+  <title>ShopSphere | Discover the Drop</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="navbar">
-    <div class="logo">Shop<span>Sphere</span></div>
-    <div class="sale-label">FLASH SALE</div>
-    <button class="cart-button" id="cartButton">
-      Cart <span id="cartCount">0</span>
+    <a href="#" class="logo">Shop<span>Sphere</span></a>
+    <div class="sale-label">✦ FLASH SALE</div>
+    <button class="cart-button" id="cartButton" type="button">
+      <span class="cart-button-text">Your Cart</span>
+      <span id="cartCount">0</span>
     </button>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">LIMITED-TIME EVENT</p>
+        <p class="eyebrow">THE SHOPSPHERE DROP</p>
         <h1>Big deals.<br><span>Small window.</span></h1>
-        <p>Discover our exclusive flash-sale collection.
-          Limited synthetic inventory. Built for high-demand traffic.</p>
-        <a href="#products" class="hero-button">Explore products</a>
+        <p>Discover the things you love, at prices worth moving fast for. Limited stock. Zero ordinary.</p>
+        <a href="#products" class="hero-button">Explore collection ↗</a>
+        <div class="hero-trust">
+          <span>✦ Limited inventory</span>
+          <span>✦ Secure demo ordering</span>
+        </div>
       </div>
       <div class="hero-visual">
         <div class="visual-circle">
-          <span>SHOP</span>
-          <strong>SMART.</strong>
-          <span>SHOPSPHERE</span>
+          <span>THE DROP</span>
+          <strong>−50%</strong>
+          <span>GOOD THINGS GO FAST</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit">
+        <span class="benefit-icon">⚡</span>
+        <div>
+          <strong>Flash deals</strong>
+          <p>Special collection pricing</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon">📦</span>
+        <div>
+          <strong>Limited stock</strong>
+          <p>Inventory tracked by server</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon">🛒</span>
+        <div>
+          <strong>Easy shopping</strong>
+          <p>Simple cart and ordering</p>
         </div>
       </div>
     </section>
@@ -36,23 +66,99 @@
     <section class="products-section" id="products">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">THE COLLECTION</p>
-          <h2>Featured products</h2>
+          <p class="eyebrow">CURATED FOR YOU</p>
+          <h2>Shop the collection</h2>
         </div>
-        <p class="inventory-note">Synthetic inventory</p>
+        <p class="inventory-note">Live server inventory</p>
+      </div>
+
+      <div class="shop-controls">
+        <div class="search-wrapper">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products..."
+            aria-label="Search products"
+          >
+        </div>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
       </div>
 
       <div id="productGrid" class="product-grid">
-        <p class="loading">Loading products...</p>
+        <p class="loading">Loading collection...</p>
       </div>
 
       <p id="errorMessage" class="error-message"></p>
+      <p id="emptyMessage" class="empty-message" hidden>No products match your search.</p>
+    </section>
+
+    <section class="closing-banner">
+      <p class="eyebrow">DON'T MISS THE DROP</p>
+      <h2>Good finds.<br>Better prices.</h2>
+      <a href="#products" class="hero-button">Shop now ↗</a>
     </section>
   </main>
 
+  <div id="cartOverlay" class="cart-overlay" hidden>
+    <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">YOUR SELECTION</p>
+          <h2 id="cartTitle">Shopping cart</h2>
+        </div>
+        <button id="closeCart" class="close-button" type="button" aria-label="Close cart">✕</button>
+      </div>
+
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">Your cart is empty.</p>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">₹0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h3>Checkout details</h3>
+        <label for="customerName">Name</label>
+        <input id="customerName" name="customerName" type="text" placeholder="Your name" maxlength="100" required>
+
+        <label for="customerEmail">Email</label>
+        <input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com" maxlength="150" required>
+
+        <button id="checkoutButton" class="checkout-button" type="submit">
+          Place demo order
+        </button>
+        <p class="checkout-note">Synthetic demo order only. No real payment will be collected.</p>
+        <p id="checkoutMessage" class="checkout-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <footer>
-    <p>ShopSphere · Cloud Computing Project 10</p>
-    <p>Demo storefront · Synthetic products only</p>
+    <div>
+      <strong class="footer-logo">Shop<span>Sphere</span></strong>
+      <p>Designed for the moments worth shopping.</p>
+    </div>
+    <div class="footer-right">
+      <p>Cloud Computing · Project 10</p>
+      <p>Synthetic data · Demo storefront</p>
+    </div>
   </footer>
 
   <script src="script.js"></script>

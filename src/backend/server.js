@@ -23,7 +23,23 @@ const products = [
   { id: 1, name: "Wireless Headphones", price: 2499, stock: 50, category: "Electronics" },
   { id: 2, name: "Smart Watch", price: 3999, stock: 30, category: "Electronics" },
   { id: 3, name: "Running Shoes", price: 1999, stock: 40, category: "Fashion" },
-  { id: 4, name: "Backpack", price: 999, stock: 60, category: "Accessories" }
+  { id: 4, name: "Backpack", price: 999, stock: 60, category: "Accessories" },
+  { id: 5, name: "Bluetooth Speaker", price: 1799, stock: 35, category: "Electronics" },
+  { id: 6, name: "Mechanical Keyboard", price: 3499, stock: 25, category: "Electronics" },
+  { id: 7, name: "Wireless Mouse", price: 1299, stock: 45, category: "Electronics" },
+  { id: 8, name: "USB-C Charger", price: 899, stock: 70, category: "Electronics" },
+  { id: 9, name: "Laptop Stand", price: 1499, stock: 30, category: "Electronics" },
+  { id: 10, name: "Gaming Headset", price: 2999, stock: 20, category: "Electronics" },
+  { id: 11, name: "Classic Hoodie", price: 1599, stock: 40, category: "Fashion" },
+  { id: 12, name: "Casual T-Shirt", price: 799, stock: 80, category: "Fashion" },
+  { id: 13, name: "Denim Jacket", price: 2499, stock: 25, category: "Fashion" },
+  { id: 14, name: "Everyday Sneakers", price: 2299, stock: 35, category: "Fashion" },
+  { id: 15, name: "Sunglasses", price: 999, stock: 50, category: "Fashion" },
+  { id: 16, name: "Leather Wallet", price: 699, stock: 55, category: "Accessories" },
+  { id: 17, name: "Travel Bottle", price: 599, stock: 65, category: "Accessories" },
+  { id: 18, name: "Minimalist Watch", price: 1899, stock: 30, category: "Accessories" },
+  { id: 19, name: "Cap", price: 499, stock: 60, category: "Accessories" },
+  { id: 20, name: "Crossbody Bag", price: 1299, stock: 35, category: "Accessories" }
 ];
 
 const orders = [];
@@ -55,6 +71,78 @@ app.get("/api/products/:id", (req, res) => {
   }
 
   res.status(200).json(product);
+});
+
+// Public synthetic storefront checkout: validates all items server-side
+app.post("/api/checkout", (req, res) => {
+  const { items } = req.body;
+
+  if (!Array.isArray(items) || items.length === 0 || items.length > products.length) {
+    return res.status(400).json({ error: "Invalid order items" });
+  }
+
+  const validatedItems = [];
+  const seen = new Set();
+
+  for (const item of items) {
+    const productId = Number(item.productId);
+    const quantity = Number(item.quantity);
+
+    if (!Number.isInteger(productId) || !Number.isInteger(quantity) || quantity <= 0) {
+      return res.status(400).json({ error: "Invalid product ID or quantity" });
+    }
+
+    if (seen.has(productId)) {
+      return res.status(400).json({ error: "Duplicate product IDs are not allowed" });
+    }
+    seen.add(productId);
+
+    const product = products.find(p => p.id === productId);
+
+    if (!product) {
+      return res.status(404).json({ error: "Product not found" });
+    }
+
+    if (product.stock < quantity) {
+      return res.status(409).json({
+        error: "Insufficient stock",
+        productId,
+        availableStock: product.stock
+      });
+    }
+
+    validatedItems.push({
+      productId,
+      quantity,
+      name: product.name,
+      price: product.price
+    });
+  }
+
+  const total = validatedItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  for (const item of validatedItems) {
+    const product = products.find(p => p.id === item.productId);
+    product.stock -= item.quantity;
+  }
+
+  const order = {
+    id: nextOrderId++,
+    items: validatedItems,
+    total,
+    status: "CONFIRMED",
+    createdAt: new Date().toISOString()
+  };
+
+  orders.push(order);
+
+  res.status(201).json({
+    message: "Synthetic order created successfully",
+    order
+  });
 });
 
 // API-key access control for order endpoints
