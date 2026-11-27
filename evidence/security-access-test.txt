@@ -1,0 +1,45 @@
+ShopSphere Security and Access Control Test Results
+
+Date: 27 November 2026
+Environment: Local Docker security test
+Container: shopsphere-secure-test
+Image: shopsphere:secure
+Port: 8083
+Test Data: Synthetic
+
+1. Unauthorized GET /api/orders
+   Result: PASS
+   HTTP 401 Unauthorized.
+   Request without API key was rejected.
+
+2. Authorized GET /api/orders
+   Result: PASS
+   HTTP 200 OK.
+   Request with valid API key was accepted.
+
+3. Authorized POST /api/orders
+   Result: PASS
+   HTTP 201 Created.
+   Synthetic order created successfully.
+   Order ID: 1.
+   Product: Wireless Headphones.
+   Quantity: 2.
+   Total: INR 4998.
+   Status: CONFIRMED.
+
+4. API access control
+   Result: PASS.
+   Order endpoints require the configured API key.
+   API key supplied through environment variable
+   SHOPSPHERE_API_KEY.
+
+Conclusion:
+The secured Docker test instance successfully rejected
+unauthorized order-data access and accepted authorized
+requests using the configured API key.
+
+Limitations:
+This is a local Docker test.
+The API key mechanism is a demonstration access-control
+measure, not production identity management.
+Data is synthetic and stored in memory.

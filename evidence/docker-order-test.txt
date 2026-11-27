@@ -1,0 +1,46 @@
+ShopSphere Docker Order API Test Results
+Date: 27 November 2026
+Environment: Docker container (localhost:8082)
+Test Data: Synthetic
+
+1. GET /api/orders (before order creation)
+   Result: PASS
+   HTTP 200.
+   Returned empty array.
+
+2. POST /api/orders
+   Result: PASS
+   HTTP 201 Created.
+   Synthetic order ID: 1.
+   Product: Wireless Headphones.
+   Quantity: 2.
+   Total: INR 4998.
+   Status: CONFIRMED.
+
+3. GET /api/orders (after order creation)
+   Result: PASS
+   HTTP 200.
+   Order retrieved successfully.
+
+4. GET /api/products/1
+   Result: PASS
+   HTTP 200.
+   Stock reduced from 50 to 48.
+
+5. POST /api/orders with quantity 999
+   Result: PASS.
+   HTTP 409 Conflict.
+   Insufficient stock rejected.
+   Available stock: 48.
+
+6. Inventory integrity after rejected order
+   Result: PASS.
+   Stock remained at 48.
+
+Conclusion:
+Docker-based order creation, retrieval, inventory updates
+and excess-stock rejection were verified successfully.
+
+Note:
+The test uses synthetic data in a local Docker environment.
+Orders and inventory are stored in memory.

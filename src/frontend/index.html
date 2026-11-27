@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopSphere | Flash Sale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Shop<span>Sphere</span></div>
+    <div class="sale-label">FLASH SALE</div>
+    <button class="cart-button" id="cartButton">
+      Cart <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">LIMITED-TIME EVENT</p>
+        <h1>Big deals.<br><span>Small window.</span></h1>
+        <p>Discover our exclusive flash-sale collection.
+          Limited synthetic inventory. Built for high-demand traffic.</p>
+        <a href="#products" class="hero-button">Explore products</a>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-circle">
+          <span>SHOP</span>
+          <strong>SMART.</strong>
+          <span>SHOPSPHERE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Featured products</h2>
+        </div>
+        <p class="inventory-note">Synthetic inventory</p>
+      </div>
+
+      <div id="productGrid" class="product-grid">
+        <p class="loading">Loading products...</p>
+      </div>
+
+      <p id="errorMessage" class="error-message"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>ShopSphere · Cloud Computing Project 10</p>
+    <p>Demo storefront · Synthetic products only</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

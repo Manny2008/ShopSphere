@@ -1,0 +1,44 @@
+ShopSphere Order API Test Results
+Date: 26 November 2026
+Environment: Local Node.js Express backend
+Test Data: Synthetic
+
+1. GET /api/orders
+   Result: PASS
+   Returned empty array before order creation.
+
+2. POST /api/orders
+   Result: PASS
+   Created synthetic order ID 1.
+   Product: Wireless Headphones
+   Quantity: 2
+   Total: INR 4998
+   Status: CONFIRMED
+
+3. GET /api/orders
+   Result: PASS
+   Created order returned in order collection.
+
+4. GET /api/products/1
+   Result: PASS
+   Stock reduced from 50 to 48.
+
+5. POST /api/orders with quantity 0
+   Result: PASS
+   HTTP 400 Bad Request.
+   Invalid quantity rejected.
+
+6. POST /api/orders with quantity 999
+   Result: PASS
+   HTTP 409 Conflict.
+   Insufficient stock rejected.
+
+7. Inventory after failed order
+   Result: PASS
+   Stock remained 48.
+
+8. GET /api/orders/1
+   Result: PASS
+   Individual order retrieved successfully.
+
+Note: Orders and inventory are stored in memory and reset when the local server restarts.

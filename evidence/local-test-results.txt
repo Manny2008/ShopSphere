@@ -1,0 +1,5 @@
+Testing ShopSphere backend...
+PASS: Health endpoint
+PASS: Product API
+PASS: Storefront HTTP 200
+All local tests passed.

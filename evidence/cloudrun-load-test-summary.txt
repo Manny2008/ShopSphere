@@ -1,0 +1,11 @@
+ShopSphere Cloud Run Load Test Summary
+Date: 26 November 2026
+Endpoint: /api/products
+Test 1: 100 requests, 10 workers — 100 HTTP 200
+Test 2: 500 requests, 20 workers — 500 HTTP 200
+Test 3: 1000 requests, 30 workers — 1000 HTTP 200
+Total successful responses: 1600
+Failure responses reported: 0
+Test type: Synthetic concurrent HTTP requests
+Environment: Floci GCP Cloud Run emulator
+Note: These tests demonstrate successful request handling, not verified autoscaling or production capacity.

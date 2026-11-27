@@ -1,0 +1,57 @@
+ShopSphere Cloud Run Order API Test Results
+Date: 27 November 2026
+Environment: Floci Cloud Run emulator
+Service: shopsphere
+Revision: shopsphere-00002
+Test Data: Synthetic
+
+1. Cloud Run service readiness
+   Result: PASS
+   Revision: shopsphere-00002.
+   Ready condition: CONDITION_SUCCEEDED.
+   Traffic allocation: 100% to latest revision.
+
+2. GET /healthz
+   Result: PASS.
+   HTTP 200.
+   Service status: healthy.
+
+3. GET /api/products
+   Result: PASS.
+   HTTP 200.
+   Four synthetic products returned.
+
+4. GET /api/orders (before order creation)
+   Result: PASS.
+   HTTP 200.
+   Empty array returned.
+
+5. POST /api/orders
+   Result: PASS.
+   HTTP 201 Created.
+   Synthetic order ID: 1.
+   Product: Wireless Headphones.
+   Quantity: 2.
+   Total: INR 4998.
+   Status: CONFIRMED.
+
+6. GET /api/orders (after order creation)
+   Result: PASS.
+   HTTP 200.
+   Order retrieved successfully.
+
+7. GET /api/products/1
+   Result: PASS.
+   HTTP 200.
+   Stock reduced from 50 to 48.
+
+Conclusion:
+The updated application revision was deployed and verified
+through the Floci Cloud Run emulator endpoint.
+Health, product retrieval, order creation, order retrieval
+and inventory reduction were successfully tested.
+
+Note:
+This is a local emulator test using synthetic data.
+It is not a production Google Cloud deployment.
+Orders and inventory are stored in memory.

@@ -1,0 +1,12 @@
+ShopSphere Cloud Run Verification
+Date: 26 November 2026
+Project: floci-local
+Region: us-central1
+Service: shopsphere
+Revision: shopsphere-00001
+Ready State: CONDITION_SUCCEEDED
+Traffic Allocation: 100%
+Health Endpoint: HTTP 200 PASS
+Products API: HTTP 200 PASS
+Products Returned: 4 synthetic products
+Runtime: Floci GCP Cloud Run v2

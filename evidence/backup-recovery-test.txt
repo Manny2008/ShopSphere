@@ -1,0 +1,38 @@
+ShopSphere Backup and Recovery Test
+
+Date: 27 November 2026
+Environment: Local Docker test environment
+Data: Synthetic order data
+
+1. Backup creation
+   Result: PASS
+   Synthetic order data was exported from the secured order API
+   into backups/orders-backup.json.
+
+2. Backup verification
+   Result: PASS
+   Backup contained the synthetic order with ID 1,
+   quantity 2, total INR 4998 and CONFIRMED status.
+
+3. Controlled data loss
+   Result: PASS
+   The temporary recovery working copy was deleted
+   to simulate file loss.
+
+4. Recovery
+   Result: PASS
+   The working copy was restored from the preserved backup.
+
+5. Integrity verification
+   Result: PASS
+   The cmp command verified that the restored file
+   was byte-for-byte identical to the original backup.
+
+Overall Result: PASS
+
+Limitations:
+This demonstrates file-level backup and recovery
+using synthetic data in a local environment.
+The application orders and inventory are in-memory.
+This test does not demonstrate persistent database
+backup, automated cloud backup or production disaster recovery.

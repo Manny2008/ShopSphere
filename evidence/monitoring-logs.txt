@@ -1,0 +1,45 @@
+ShopSphere Monitoring and Logging Evidence
+
+Date: 27 November 2026
+Environment: Local Docker
+Container: shopsphere-secure-test
+Port: 8083
+Test Data: Synthetic
+
+1. Request monitoring middleware
+
+Result: PASS
+
+The backend records HTTP request activity including:
+- UTC timestamp
+- HTTP method
+- Request path
+- HTTP response status
+- Response duration in milliseconds
+
+2. Recorded activity
+
+GET /healthz - 200 - Health check successful
+GET /api/products - 200 - Product catalogue accessible
+GET /api/orders - 401 - Unauthorized request rejected
+GET /api/orders - 200 - Authorized request accepted
+
+3. Log verification
+
+Docker logs were inspected using:
+docker logs shopsphere-secure-test
+
+Sample logs:
+2026-11-27T05:37:37.623Z GET /healthz 200 2ms
+2026-11-27T05:37:43.480Z GET /api/products 200 2ms
+2026-11-27T05:37:49.385Z GET /api/orders 401 1ms
+2026-11-27T05:37:56.640Z GET /api/orders 200 1ms
+
+4. Conclusion
+
+Request-level monitoring and logging are functioning correctly
+in the local Docker test environment.
+
+Limitation:
+This is a local Docker demonstration. It is not Google Cloud
+Monitoring or production logging.

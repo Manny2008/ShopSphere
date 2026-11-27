@@ -1,0 +1,59 @@
+ShopSphere Project 10 - Consolidated Test Matrix
+
+Date: 27 November 2026
+Environment: Local Docker and Floci Cloud Run emulator
+Data: Synthetic
+
+1. Service availability and readiness
+   Result: PASS
+   Evidence: cloudrun-deployment-test.txt
+   Service readiness and revision deployment verified.
+
+2. API and product catalog functionality
+   Result: PASS
+   Evidence: docker-container-test.txt
+   Health and product API endpoints verified.
+
+3. Customer order journey / order API
+   Result: PASS
+   Evidence: docker-order-test.txt
+   Synthetic order creation, retrieval and inventory
+   reduction verified. Invalid stock quantity rejected.
+
+4. Flash-sale traffic simulation
+   Result: PASS
+   Evidence: cloudrun-load-test-summary.txt
+   Synthetic requests executed against the emulator.
+
+5. Performance and response-time test
+   Result: PASS
+   Evidence: cloudrun-response-times.txt
+   Response-time measurements recorded for 100 requests.
+
+6. Access control and security
+   Result: PASS
+   Evidence: security-access-test.txt
+   Unauthorized requests rejected and API-key
+   authenticated order requests accepted.
+
+7. Monitoring and logging
+   Result: PASS
+   Evidence: monitoring-logs.txt
+   Request timestamps, methods, endpoints,
+   HTTP status codes and durations logged.
+
+8. Backup and recovery
+   Result: PASS
+   Evidence: backup-recovery-test.txt
+   Backup restored after controlled file loss.
+   Byte-for-byte comparison verified.
+
+Overall:
+All documented local and emulator test exercises
+completed successfully.
+
+Limitations:
+Testing used synthetic data and local Docker/
+Floci emulator environments. This project does not
+represent a verified production Google Cloud deployment.
+The application uses in-memory order and inventory data.
